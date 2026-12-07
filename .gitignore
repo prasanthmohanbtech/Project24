@@ -1,0 +1,37 @@
+# ========================================
+# Project24 - React
+# ========================================
+node_modules/
+dist/
+coverage/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Local application settings
+appsettings.Local.json
+
+# Local logs
+logs/
+*.log
+
+# Local AI model files
+*.gguf
+
+# Local infrastructure data
+infrastructure/data/
+
+# Temporary solution backup
+Project24.slnx.bak
