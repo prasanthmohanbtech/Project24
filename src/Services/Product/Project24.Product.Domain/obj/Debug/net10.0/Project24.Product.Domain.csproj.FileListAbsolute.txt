@@ -1,0 +1,12 @@
+/Users/prasanth/project/Project24/src/Services/Product/Project24.Product.Domain/bin/Debug/net10.0/Project24.Product.Domain.deps.json
+/Users/prasanth/project/Project24/src/Services/Product/Project24.Product.Domain/bin/Debug/net10.0/Project24.Product.Domain.dll
+/Users/prasanth/project/Project24/src/Services/Product/Project24.Product.Domain/bin/Debug/net10.0/Project24.Product.Domain.pdb
+/Users/prasanth/project/Project24/src/Services/Product/Project24.Product.Domain/obj/Debug/net10.0/Project24.Product.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/prasanth/project/Project24/src/Services/Product/Project24.Product.Domain/obj/Debug/net10.0/Project24.Product.Domain.AssemblyInfoInputs.cache
+/Users/prasanth/project/Project24/src/Services/Product/Project24.Product.Domain/obj/Debug/net10.0/Project24.Product.Domain.AssemblyInfo.cs
+/Users/prasanth/project/Project24/src/Services/Product/Project24.Product.Domain/obj/Debug/net10.0/Project24.Product.Domain.csproj.CoreCompileInputs.cache
+/Users/prasanth/project/Project24/src/Services/Product/Project24.Product.Domain/obj/Debug/net10.0/Project24.Product.Domain.sourcelink.json
+/Users/prasanth/project/Project24/src/Services/Product/Project24.Product.Domain/obj/Debug/net10.0/Project24.Product.Domain.dll
+/Users/prasanth/project/Project24/src/Services/Product/Project24.Product.Domain/obj/Debug/net10.0/refint/Project24.Product.Domain.dll
+/Users/prasanth/project/Project24/src/Services/Product/Project24.Product.Domain/obj/Debug/net10.0/Project24.Product.Domain.pdb
+/Users/prasanth/project/Project24/src/Services/Product/Project24.Product.Domain/obj/Debug/net10.0/ref/Project24.Product.Domain.dll
