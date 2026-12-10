@@ -1489,3 +1489,576 @@ tree src/Services/Product/Project24.Product.Infrastructure
 - Repository Pattern, Unit of Work, Outbox and Inbox will be implemented incrementally.
 - Empty directories are not tracked by Git.
 - Solution registration, restore and compilation are deferred until the API project is created.
+
+# Phase 2 — Product Microservice Foundation (Continued)
+
+## 2.6 — Product API Execution and Testing
+
+### Start the Product microservice from the solution root
+
+```bash
+dotnet run --project src/Services/Product/Project24.Product.Api/Project24.Product.Api.csproj --launch-profile http
+```
+
+**Command explanation:**
+
+- `dotnet run`: Builds and executes a .NET application.
+- `--project`: Specifies the executable project.
+- `--launch-profile http`: Loads the HTTP profile from Properties/launchSettings.json.
+
+Expected listening address: `http://localhost:5001`.
+
+Keep the API running in Terminal 1 and execute HTTP requests in Terminal 2.
+
+### Test the health endpoint
+
+```bash
+curl -i http://localhost:5001/health
+```
+
+- `curl`: Command-line HTTP client.
+- `-i`: Includes HTTP response headers.
+- `/health`: Basic application health endpoint.
+
+Verified result: HTTP 200 OK — Healthy.
+
+### Test the Product endpoint
+
+```bash
+curl -i http://localhost:5001/api/products
+```
+
+Verified result: HTTP 200 OK.
+
+```json
+{
+    "service": "Project24.Product.Api",
+    "message": "Product microservice is running"
+}
+```
+
+### Check whether port 5001 is occupied
+
+```bash
+lsof -nP -iTCP:5001 -sTCP:LISTEN
+```
+
+- `lsof`: Lists open files and network sockets.
+- `-n`: Disables hostname resolution.
+- `-P`: Displays numeric port numbers.
+- `-iTCP:5001`: Filters TCP port 5001.
+- `-sTCP:LISTEN`: Displays listening processes.
+
+### Inspect a running process
+
+```bash
+ps -p PID -o pid,ppid,command
+```
+
+Replace PID with the actual process ID.
+
+### Stop an existing API instance
+
+Preferred method: Press Control+C in the terminal running the API.
+
+Alternative:
+
+```bash
+kill -TERM PID
+```
+
+Only terminate a process after verifying its identity.
+
+### REST Client extension troubleshooting
+
+```bash
+code --list-extensions | grep humao.rest-client
+
+code --uninstall-extension humao.rest-client
+
+code --install-extension humao.rest-client --force
+```
+
+- `--list-extensions`: Lists installed VS Code extensions.
+- `grep`: Filters matching output.
+- `--uninstall-extension`: Removes an extension.
+- `--install-extension`: Installs an extension.
+- `--force`: Forces the installation operation.
+
+REST Client version 0.25.1 was successfully reinstalled.
+
+The Send Request CodeLens issue remains unverified. cURL is the working alternative.
+
+---
+
+## 2.6.19 — Verify Product Microservice Structure
+
+```bash
+find src/Services/Product -type f -name "*.csproj" | sort
+```
+
+- `find`: Recursively searches directories.
+- `-type f`: Matches files only.
+- `-name`: Filters by filename pattern.
+- `*.csproj`: Matches C# project files.
+- `|`: Pipes output to another command.
+- `sort`: Sorts the output alphabetically.
+
+Expected projects:
+
+1. Project24.Product.Domain
+2. Project24.Product.Application
+3. Project24.Product.Infrastructure
+4. Project24.Product.Api
+
+---
+
+## Architecture Documentation
+
+### Create the architecture documentation directory
+
+```bash
+mkdir -p docs/Architecture
+```
+
+- `mkdir`: Creates directories.
+- `-p`: Creates missing parent directories and avoids errors when the directory already exists.
+
+### Copy Markdown documentation from Downloads
+
+```bash
+cp -i ~/Downloads/CleanArchitecture.md ~/project/Project24/docs/Architecture/
+```
+
+### Copy Word documentation from Downloads
+
+```bash
+cp -i ~/Downloads/Project24_CleanArchitecture.docx ~/project/Project24/docs/Architecture/
+```
+
+- `cp`: Copies a file.
+- `-i`: Requests confirmation before overwriting.
+- `~`: Represents the current user's home directory.
+- `~/Downloads/`: macOS Downloads directory.
+
+### Verify documentation
+
+```bash
+ls -lh docs/Architecture/
+```
+
+- `-l`: Displays detailed file information.
+- `-h`: Displays human-readable file sizes.
+
+## Phase 3.1 — Product Domain Unit Testing
+
+### Create test project
+
+```bash
+mkdir -p tests/UnitTests/Product
+
+dotnet new xunit \
+-n Project24.Product.Domain.UnitTests \
+-o tests/UnitTests/Product/Project24.Product.Domain.UnitTests \
+-f net10.0 \
+--no-restore
+```
+
+### Configure Central Package Management
+
+Move generated NuGet package versions from the test project file into the root `Directory.Packages.props`.
+
+Preserve existing package metadata.
+
+### Add Domain project reference
+
+```bash
+dotnet add \
+tests/UnitTests/Product/Project24.Product.Domain.UnitTests/Project24.Product.Domain.UnitTests.csproj \
+reference \
+src/Services/Product/Project24.Product.Domain/Project24.Product.Domain.csproj
+```
+
+### Register test project
+
+```bash
+dotnet sln Project24.slnx add \
+tests/UnitTests/Product/Project24.Product.Domain.UnitTests/Project24.Product.Domain.UnitTests.csproj
+```
+
+### Create test implementation
+
+```bash
+touch tests/UnitTests/Product/Project24.Product.Domain.UnitTests/ProductTests.cs
+
+code tests/UnitTests/Product/Project24.Product.Domain.UnitTests/ProductTests.cs
+```
+
+### Restore and build
+
+```bash
+dotnet restore Project24.slnx
+
+dotnet build Project24.slnx --no-restore
+```
+
+### Execute automated tests
+
+```bash
+dotnet test Project24.slnx --no-build
+```
+
+### Execute filtered tests
+
+```bash
+dotnet test Project24.slnx \
+--no-build \
+--filter "FullyQualifiedName~Constructor"
+
+dotnet test Project24.slnx \
+--no-build \
+--filter "FullyQualifiedName~UpdateDetails"
+
+dotnet test Project24.slnx \
+--no-build \
+--filter "FullyQualifiedName~ChangePrice"
+```
+
+### Detailed test output
+
+```bash
+dotnet test Project24.slnx \
+--no-build \
+--logger "console;verbosity=detailed"
+```
+
+### Collect code coverage
+
+```bash
+dotnet test Project24.slnx \
+--no-build \
+--collect:"XPlat Code Coverage"
+
+find tests -name "coverage.cobertura.xml"
+```
+
+### Concepts covered
+
+- xUnit Fact and Theory attributes
+- InlineData
+- Arrange, Act, Assert pattern
+- Generic assertions and exception testing
+- Type aliases
+- DRY principle
+- Reusable test helper methods
+- Optional and named parameters
+- Null-forgiving operator
+- Boundary Value Analysis
+- Entity state consistency and failure atomicity
+- Idempotent business operations
+- Test isolation
+- Code coverage
+
+### Test status
+
+Initial test cases: 9 passed.
+
+Extended test suite: 34 total test cases.
+
+Extended suite execution and coverage verification: Pending local verification.
+
+---
+
+# Phase 3.2 — Money Value Object and Domain Exceptions
+
+## Objective
+
+Enhance the Product Domain using Domain-Driven Design by replacing primitive decimal pricing with an immutable Money Value Object and introducing custom Domain exceptions.
+
+## 3.2.1 — Create Domain directories
+
+```bash
+mkdir -p src/Services/Product/Project24.Product.Domain/Exceptions
+
+mkdir -p src/Services/Product/Project24.Product.Domain/ValueObjects
+```
+
+## 3.2.2 — Create Domain exception classes
+
+```bash
+touch src/Services/Product/Project24.Product.Domain/Exceptions/DomainException.cs
+
+touch src/Services/Product/Project24.Product.Domain/Exceptions/InvalidProductException.cs
+
+touch src/Services/Product/Project24.Product.Domain/Exceptions/InvalidMoneyException.cs
+
+touch src/Services/Product/Project24.Product.Domain/Exceptions/CurrencyMismatchException.cs
+```
+
+### Exception responsibilities
+
+| Exception                 | Responsibility                            |
+| ------------------------- | ----------------------------------------- |
+| DomainException           | Abstract base class for Domain exceptions |
+| InvalidProductException   | Product business rule violations          |
+| InvalidMoneyException     | Invalid monetary values and currencies    |
+| CurrencyMismatchException | Incompatible currency operations          |
+
+## 3.2.3 — Create Money Value Object
+
+```bash
+touch src/Services/Product/Project24.Product.Domain/ValueObjects/Money.cs
+
+code src/Services/Product/Project24.Product.Domain/ValueObjects/Money.cs
+```
+
+### Money features implemented
+
+- Immutable record class
+- Value-based equality
+- Amount and currency encapsulation
+- INR as default currency
+- INR, USD and EUR currency support
+- Currency normalization
+- Decimal precision validation
+- Non-negative monetary amounts
+- Zero factory method
+- Addition and subtraction
+- Multiplication by quantity
+- Operator overloading
+- Currency mismatch validation
+- Culture-independent string formatting
+
+## 3.2.4 — Refactor Product entity
+
+```bash
+code src/Services/Product/Project24.Product.Domain/Entities/Product.cs
+```
+
+### Changes implemented
+
+- Replaced decimal Price with Money.
+- Updated Product constructor to accept Money.
+- Updated ChangePrice to accept Money.
+- Replaced standard argument exceptions with custom Domain exceptions for business validation.
+- Preserved Product identity and lifecycle operations.
+- Preserved SKU normalization and validation.
+- Preserved failure atomicity in UpdateDetails.
+- Implemented value-based price comparison.
+- Preserved idempotent price updates.
+
+### Business invariants
+
+- Money amount must be zero or positive.
+- Product selling price must be strictly positive.
+- Product price cannot be null.
+- Money supports up to two significant decimal places.
+- Addition and subtraction require matching currencies.
+- Arithmetic operations return new Money instances.
+- Product price updates currently permit changing the currency.
+
+## 3.2.5 — Create Money unit tests
+
+```bash
+touch tests/UnitTests/Product/Project24.Product.Domain.UnitTests/MoneyTests.cs
+
+code tests/UnitTests/Product/Project24.Product.Domain.UnitTests/MoneyTests.cs
+```
+
+### Money test distribution
+
+| Category                    | Test cases |
+| --------------------------- | ---------: |
+| Construction and validation |         19 |
+| Zero factory                |          2 |
+| Value equality              |          3 |
+| Addition                    |          3 |
+| Subtraction                 |          4 |
+| Multiplication              |          4 |
+| Formatting                  |          1 |
+| Total                       |         36 |
+
+## 3.2.6 — Update Product unit tests
+
+```bash
+code tests/UnitTests/Product/Project24.Product.Domain.UnitTests/ProductTests.cs
+```
+
+### Product test distribution
+
+| Category                     | Test cases |
+| ---------------------------- | ---------: |
+| Creation and identity        |          3 |
+| Name validation              |          6 |
+| Description validation       |          4 |
+| SKU validation               |          6 |
+| Price validation and updates |         10 |
+| UpdateDetails                |          4 |
+| Product lifecycle            |          4 |
+| Total                        |         37 |
+
+## 3.2.7 — Build and test verification
+
+### Build Domain project
+
+```bash
+dotnet build src/Services/Product/Project24.Product.Domain/Project24.Product.Domain.csproj
+```
+
+### Restore packages
+
+```bash
+dotnet restore Project24.slnx
+```
+
+### Build complete solution
+
+```bash
+dotnet build Project24.slnx
+```
+
+### Clean and rebuild
+
+```bash
+dotnet clean Project24.slnx
+
+dotnet build Project24.slnx
+```
+
+### Discover tests
+
+```bash
+dotnet test Project24.slnx --list-tests
+```
+
+### Discover Money tests
+
+```bash
+dotnet test Project24.slnx --list-tests | grep MoneyTests
+```
+
+### Execute Money tests
+
+```bash
+dotnet test Project24.slnx --filter "FullyQualifiedName~MoneyTests"
+```
+
+### Execute Product tests
+
+```bash
+dotnet test Project24.slnx --filter "FullyQualifiedName~ProductTests"
+```
+
+### Execute all tests
+
+```bash
+dotnet test Project24.slnx --no-build
+```
+
+## 3.2.8 — Code coverage
+
+```bash
+dotnet test Project24.slnx --no-build --collect:"XPlat Code Coverage"
+```
+
+### Locate coverage reports
+
+```bash
+find tests -name "coverage.cobertura.xml"
+```
+
+### Inspect coverage summary
+
+```bash
+find tests -name "coverage.cobertura.xml" -exec grep -m 1 "<coverage " {} \;
+```
+
+## Troubleshooting
+
+### Issue 1 — MSB4024: Root element is missing
+
+**Cause:** Directory.Packages.props contained missing or invalid XML content.
+
+**Resolution:** Restore a valid Project root element in the configuration file.
+
+Temporary configuration proposed:
+
+```xml
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>
+```
+
+Permanent Central Package Management configuration remains subject to verification of existing package versions.
+
+### Issue 2 — CS1503 and CS0029 compilation errors
+
+**Cause:** ProductTests.cs continued using decimal prices after the Product entity migrated to Money.
+
+**Resolution:**
+
+- Updated constructor arguments.
+- Updated price assertions.
+- Updated ChangePrice arguments.
+- Updated variable types.
+- Updated expected exception types.
+- Replaced the complete ProductTests.cs implementation.
+
+### Issue 3 — No test matches MoneyTests filter
+
+**Cause:** MoneyTests was not discovered in the compiled test assembly.
+
+**Resolution:** Supplied the complete MoneyTests.cs implementation and rebuilt the solution before test execution.
+
+## C# and architecture concepts learned
+
+- Domain-Driven Design
+- Entities and Value Objects
+- Primitive obsession
+- Domain invariants
+- Abstract classes
+- Inheritance and polymorphism
+- Constructor chaining
+- Record classes
+- Value equality and reference equality
+- Immutability
+- Encapsulation
+- Operator overloading
+- Optional parameters
+- Logical pattern matching
+- Decimal precision
+- Null-forgiving operator
+- Custom exception hierarchy
+- Idempotency
+- Failure atomicity
+- xUnit Fact and Theory
+- Boundary value testing
+- Line coverage and branch coverage
+
+## Dependencies
+
+No additional NuGet packages were introduced for Phase 3.2.
+
+## Final verification results
+
+| Test class   | Passed | Failed |
+| ------------ | -----: | -----: |
+| ProductTests |     37 |      0 |
+| MoneyTests   |     36 |      0 |
+| Total        |     73 |      0 |
+
+- Solution build: Successful
+- Unit tests: 73 passed
+- Test pass rate: 100%
+- Code coverage: Collected
+- Actual line and branch coverage percentages: Refer to local coverage report
+- Implementation and testing: Completed
+- Git commit and push: Pending verification
+
+## Next phase
+
+Phase 3.3 — Custom CQRS implementation without MediatR.
+
+---

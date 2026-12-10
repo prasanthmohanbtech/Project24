@@ -7,4 +7,9 @@
     <Project Path="src/Services/Product/Project24.Product.Domain/Project24.Product.Domain.csproj" />
     <Project Path="src/Services/Product/Project24.Product.Infrastructure/Project24.Product.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/UnitTests/" />
+  <Folder Name="/tests/UnitTests/Product/">
+    <Project Path="tests/UnitTests/Product/Project24.Product.Domain.UnitTests/Project24.Product.Domain.UnitTests.csproj" />
+  </Folder>
 </Solution>

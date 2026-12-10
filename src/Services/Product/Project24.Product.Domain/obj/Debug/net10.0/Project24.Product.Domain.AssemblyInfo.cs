@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Project24.Product.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c7cdbfae069f09cde47f0f4d7e13e2c14af30ab0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e774d4be990194df8dcfd27494ca0ed5341340fc")]
 [assembly: System.Reflection.AssemblyProductAttribute("Project24.Product.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Project24.Product.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
