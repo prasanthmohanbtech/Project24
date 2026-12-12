@@ -1,37 +1,347 @@
-# ========================================
-# Project24 - React
-# ========================================
+
+# ============================================================
+# Project24 - Enterprise AI E-Commerce Platform
+# .NET 10 | React | Python | AI | Microservices
+# ============================================================
+
+# ============================================================
+# 1. .NET BUILD ARTIFACTS
+# ============================================================
+
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+publish/
+out/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.nupkg
+*.snupkg
+*.sln.docstates
+*.slnx.bak
+
+# ============================================================
+# 2. VISUAL STUDIO
+# ============================================================
+
+.vs/
+*.user
+*.suo
+*.userosscache
+*.rsuser
+*.sln.ide
+*.DotSettings.user
+
+# ============================================================
+# 3. VISUAL STUDIO CODE
+# ============================================================
+
+.vscode/*
+
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+.history/
+*.code-workspace
+
+# ============================================================
+# 4. JETBRAINS RIDER
+# ============================================================
+
+.idea/
+_ReSharper*/
+*.sln.iml
+
+# ============================================================
+# 5. NUGET
+# ============================================================
+
+packages/
+*.nuget.props
+*.nuget.targets
+project.assets.json
+project.nuget.cache
+
+# ============================================================
+# 6. UNIT TESTING AND CODE COVERAGE
+# ============================================================
+
+[Tt]est[Rr]esults/
+TestResult.xml
+*.trx
+*.coverage
+*.coveragexml
+
+coverage/
+CoverageResults/
+coverage.cobertura.xml
+coverage.opencover.xml
+coverage.json
+coverage.xml
+coverage.info
+lcov.info
+.coverage
+.coverage.*
+htmlcov/
+.nyc_output/
+
+BenchmarkDotNet.Artifacts/
+
+# ============================================================
+# 7. REACT / NODE.JS / VITE
+# ============================================================
+
 node_modules/
 dist/
-coverage/
+dist-ssr/
+build/
+.vite/
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
 
-# Local environment variables
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+.npm/
+.pnpm-store/
+
+# Keep package.json and package lock files tracked.
+
+# ============================================================
+# 8. PLAYWRIGHT / FRONTEND TESTING
+# ============================================================
+
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+test-results/
+blob-report/
+
+# ============================================================
+# 9. PYTHON
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+.venv/
+venv/
+env/
+ENV/
+
+.ipynb_checkpoints/
+.python_history
+
+# Keep pyproject.toml and uv.lock tracked.
+
+# ============================================================
+# 10. ENVIRONMENT VARIABLES AND SECRETS
+# ============================================================
+
 .env
 .env.*
 !.env.example
+!.env.template
+!.env.sample
 
-# macOS
-.DS_Store
+appsettings.Local.json
+appsettings.*.Local.json
+appsettings.Secrets.json
+secrets.json
+secrets/
+credentials.json
+service-account.json
 
-# Local databases
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+
+# ============================================================
+# 11. LOCAL DATABASES
+# ============================================================
+
 *.db
 *.db-shm
 *.db-wal
+*.db-journal
+
 *.sqlite
 *.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3-shm
+*.sqlite3-wal
 
-# Local application settings
-appsettings.Local.json
+*.mdf
+*.ldf
+*.ndf
+*.bak
 
-# Local logs
-logs/
-*.log
+# ============================================================
+# 12. DOCKER / LOCAL INFRASTRUCTURE
+# ============================================================
 
-# Local AI model files
-*.gguf
-
-# Local infrastructure data
 infrastructure/data/
+infrastructure/volumes/
 
-# Temporary solution backup
-Project24.slnx.bak
+docker-compose.local.yml
+docker-compose.local.yaml
+compose.local.yml
+compose.local.yaml
+
+# Keep shared Dockerfiles and Compose configurations tracked.
+
+# ============================================================
+# 13. TERRAFORM / CLOUD INFRASTRUCTURE
+# ============================================================
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+
+!*.example.tfvars
+!*.example.tfvars.json
+
+crash.log
+crash.*.log
+*.tfplan
+
+# Keep .terraform.lock.hcl tracked.
+
+# ============================================================
+# 14. AI / LLM / EMBEDDING MODELS
+# ============================================================
+
+*.gguf
+*.ggml
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.h5
+
+.ollama/
+.huggingface/
+huggingface_cache/
+model-cache/
+model-weights/
+
+# ============================================================
+# 15. VECTOR DATABASE LOCAL STORAGE
+# ============================================================
+
+qdrant_storage/
+chroma_db/
+vector_store/
+*.faiss
+
+# ============================================================
+# 16. LOGS AND DIAGNOSTICS
+# ============================================================
+
+logs/
+[Ll]og/
+*.log
+*.dmp
+*.dump
+*.trace
+*.nettrace
+*.netperf
+*.gcdump
+
+# ============================================================
+# 17. MACOS
+# ============================================================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# ============================================================
+# 18. WINDOWS
+# ============================================================
+
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ============================================================
+# 19. LINUX
+# ============================================================
+
+*~
+.directory
+.Trash-*
+
+# ============================================================
+# 20. TEMPORARY FILES
+# ============================================================
+
+*.tmp
+*.temp
+*.swp
+*.swo
+*.orig
+*.rej
+
+tmp/
+temp/
+
+# ============================================================
+# 21. IMPORTANT PROJECT CONFIGURATION
+# ============================================================
+
+!Directory.Build.props
+!Directory.Build.targets
+!Directory.Packages.props
+!global.json
+!.editorconfig
+!.gitattributes
+!.gitignore
+!*.sln
+!*.slnx
+!*.csproj
+!packages.lock.json
+!package-lock.json
+!pnpm-lock.yaml
+!yarn.lock
+!uv.lock
+!pyproject.toml
+!README.md
+
+# ============================================================
+# END OF PROJECT24 GITIGNORE
+# ============================================================
