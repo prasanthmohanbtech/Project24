@@ -1,0 +1,11 @@
+using Project24.Product.Application.Abstractions.Messaging;
+using Project24.Product.Application.Interfaces;
+using Project24.Product.Application.Common.Exceptions;
+using Project24.Product.Application.Common.Mappings;
+using Project24.Product.Application.Common.Models;
+using Project24.Product.Application.Common.Validation;
+using Project24.Product.Application.DTOs;
+using Project24.Product.Domain.ValueObjects;
+using ProductEntity = Project24.Product.Domain.Entities.Product;
+namespace Project24.Product.Application.Features.Products.Commands.UpdateProduct;
+public sealed record UpdateProductCommand(Guid ProductId, string Name, string Description, decimal Amount, string Currency, bool IsActive) : ICommand<bool>;

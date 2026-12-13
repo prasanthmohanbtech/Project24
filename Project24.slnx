@@ -8,8 +8,14 @@
     <Project Path="src/Services/Product/Project24.Product.Infrastructure/Project24.Product.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/" />
+  <Folder Name="/tests/IntegrationTests/" />
+  <Folder Name="/tests/IntegrationTests/Product/">
+    <Project Path="tests/IntegrationTests/Product/Project24.Product.Api.IntegrationTests/Project24.Product.Api.IntegrationTests.csproj" />
+    <Project Path="tests/IntegrationTests/Product/Project24.Product.Infrastructure.IntegrationTests/Project24.Product.Infrastructure.IntegrationTests.csproj" />
+  </Folder>
   <Folder Name="/tests/UnitTests/" />
   <Folder Name="/tests/UnitTests/Product/">
+    <Project Path="tests/UnitTests/Product/Project24.Product.Application.UnitTests/Project24.Product.Application.UnitTests.csproj" />
     <Project Path="tests/UnitTests/Product/Project24.Product.Domain.UnitTests/Project24.Product.Domain.UnitTests.csproj" />
   </Folder>
 </Solution>

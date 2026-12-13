@@ -10,16 +10,20 @@ public sealed record Money
 
     public const int DecimalPlaces = 2;
 
-    public decimal Amount { get; }
+    public decimal Amount { get; private init; }
 
-    public string Currency { get; }
+    public string Currency { get; private init; } = string.Empty;
+
+    // Required for EF Core materialization fallback.
+    private Money()
+    {
+    }
 
     public Money(
         decimal amount,
         string currency = DefaultCurrency)
     {
         Amount = ValidateAmount(amount);
-
         Currency = ValidateCurrency(currency);
     }
 

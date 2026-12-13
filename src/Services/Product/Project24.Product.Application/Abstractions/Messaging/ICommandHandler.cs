@@ -1,0 +1,5 @@
+namespace Project24.Product.Application.Abstractions.Messaging;
+public interface ICommandHandler<TCommand, TResult> where TCommand : ICommand<TResult>
+{
+    Task<TResult> HandleAsync(TCommand command, CancellationToken cancellationToken);
+}
