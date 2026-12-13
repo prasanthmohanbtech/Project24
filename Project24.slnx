@@ -1,11 +1,55 @@
 <Solution>
   <Folder Name="/src/" />
+  <Folder Name="/src/AI/">
+    <Project Path="src/AI/Project24.Agent.Api/Project24.Agent.Api.csproj" />
+    <Project Path="src/AI/Project24.Mcp.Client/Project24.Mcp.Client.csproj" />
+    <Project Path="src/AI/Project24.Mcp.Server/Project24.Mcp.Server.csproj" />
+  </Folder>
+  <Folder Name="/src/Gateway/">
+    <Project Path="src/Gateway/Project24.Gateway.Api/Project24.Gateway.Api.csproj" />
+  </Folder>
   <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Cart/">
+    <Project Path="src/Services/Cart/Project24.Cart.Api/Project24.Cart.Api.csproj" />
+    <Project Path="src/Services/Cart/Project24.Cart.Application/Project24.Cart.Application.csproj" />
+    <Project Path="src/Services/Cart/Project24.Cart.Domain/Project24.Cart.Domain.csproj" />
+    <Project Path="src/Services/Cart/Project24.Cart.Infrastructure/Project24.Cart.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Inventory/">
+    <Project Path="src/Services/Inventory/Project24.Inventory.Api/Project24.Inventory.Api.csproj" />
+    <Project Path="src/Services/Inventory/Project24.Inventory.Application/Project24.Inventory.Application.csproj" />
+    <Project Path="src/Services/Inventory/Project24.Inventory.Domain/Project24.Inventory.Domain.csproj" />
+    <Project Path="src/Services/Inventory/Project24.Inventory.Infrastructure/Project24.Inventory.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Notification/">
+    <Project Path="src/Services/Notification/Project24.Notification.Api/Project24.Notification.Api.csproj" />
+    <Project Path="src/Services/Notification/Project24.Notification.Application/Project24.Notification.Application.csproj" />
+    <Project Path="src/Services/Notification/Project24.Notification.Domain/Project24.Notification.Domain.csproj" />
+    <Project Path="src/Services/Notification/Project24.Notification.Infrastructure/Project24.Notification.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Order/">
+    <Project Path="src/Services/Order/Project24.Order.Api/Project24.Order.Api.csproj" />
+    <Project Path="src/Services/Order/Project24.Order.Application/Project24.Order.Application.csproj" />
+    <Project Path="src/Services/Order/Project24.Order.Domain/Project24.Order.Domain.csproj" />
+    <Project Path="src/Services/Order/Project24.Order.Infrastructure/Project24.Order.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Payment/">
+    <Project Path="src/Services/Payment/Project24.Payment.Api/Project24.Payment.Api.csproj" />
+    <Project Path="src/Services/Payment/Project24.Payment.Application/Project24.Payment.Application.csproj" />
+    <Project Path="src/Services/Payment/Project24.Payment.Domain/Project24.Payment.Domain.csproj" />
+    <Project Path="src/Services/Payment/Project24.Payment.Infrastructure/Project24.Payment.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Services/Product/">
     <Project Path="src/Services/Product/Project24.Product.Api/Project24.Product.Api.csproj" />
     <Project Path="src/Services/Product/Project24.Product.Application/Project24.Product.Application.csproj" />
     <Project Path="src/Services/Product/Project24.Product.Domain/Project24.Product.Domain.csproj" />
     <Project Path="src/Services/Product/Project24.Product.Infrastructure/Project24.Product.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Review/">
+    <Project Path="src/Services/Review/Project24.Review.Api/Project24.Review.Api.csproj" />
+    <Project Path="src/Services/Review/Project24.Review.Application/Project24.Review.Application.csproj" />
+    <Project Path="src/Services/Review/Project24.Review.Domain/Project24.Review.Domain.csproj" />
+    <Project Path="src/Services/Review/Project24.Review.Infrastructure/Project24.Review.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/" />
   <Folder Name="/tests/IntegrationTests/" />
@@ -14,6 +58,9 @@
     <Project Path="tests/IntegrationTests/Product/Project24.Product.Infrastructure.IntegrationTests/Project24.Product.Infrastructure.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/tests/UnitTests/" />
+  <Folder Name="/tests/UnitTests/Inventory/">
+    <Project Path="tests/UnitTests/Inventory/Project24.Inventory.Domain.UnitTests/Project24.Inventory.Domain.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/tests/UnitTests/Product/">
     <Project Path="tests/UnitTests/Product/Project24.Product.Application.UnitTests/Project24.Product.Application.UnitTests.csproj" />
     <Project Path="tests/UnitTests/Product/Project24.Product.Domain.UnitTests/Project24.Product.Domain.UnitTests.csproj" />

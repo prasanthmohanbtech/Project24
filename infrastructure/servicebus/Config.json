@@ -1,0 +1,69 @@
+{
+  "UserConfig": {
+    "Namespaces": [
+      {
+        "Name": "sbemulatorns",
+        "Queues": [
+          {
+            "Name": "reserve-inventory",
+            "Properties": {
+              "MaxDeliveryCount": 10,
+              "LockDuration": "PT1M",
+              "DefaultMessageTimeToLive": "P1D",
+              "DeadLetteringOnMessageExpiration": true
+            }
+          },
+          {
+            "Name": "process-payment",
+            "Properties": {
+              "MaxDeliveryCount": 10,
+              "LockDuration": "PT1M",
+              "DefaultMessageTimeToLive": "P1D",
+              "DeadLetteringOnMessageExpiration": true
+            }
+          },
+          {
+            "Name": "order-events",
+            "Properties": {
+              "MaxDeliveryCount": 10,
+              "LockDuration": "PT1M",
+              "DefaultMessageTimeToLive": "P1D",
+              "DeadLetteringOnMessageExpiration": true
+            }
+          },
+          {
+            "Name": "inventory-events",
+            "Properties": {
+              "MaxDeliveryCount": 10,
+              "LockDuration": "PT1M",
+              "DefaultMessageTimeToLive": "P1D",
+              "DeadLetteringOnMessageExpiration": true
+            }
+          },
+          {
+            "Name": "payment-events",
+            "Properties": {
+              "MaxDeliveryCount": 10,
+              "LockDuration": "PT1M",
+              "DefaultMessageTimeToLive": "P1D",
+              "DeadLetteringOnMessageExpiration": true
+            }
+          },
+          {
+            "Name": "notifications",
+            "Properties": {
+              "MaxDeliveryCount": 10,
+              "LockDuration": "PT1M",
+              "DefaultMessageTimeToLive": "P1D",
+              "DeadLetteringOnMessageExpiration": true
+            }
+          }
+        ],
+        "Topics": []
+      }
+    ],
+    "Logging": {
+      "Type": "Console"
+    }
+  }
+}
