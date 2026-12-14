@@ -1,0 +1,10 @@
+@host = http://localhost:5001
+
+### Get Product microservice status
+
+GET {{host}}/api/products
+Accept: application/json
+
+### Check microservice health
+
+GET {{host}}/health

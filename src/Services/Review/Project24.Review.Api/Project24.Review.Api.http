@@ -1,0 +1,6 @@
+@Project24.Review.Api_HostAddress = http://localhost:5152
+
+GET {{Project24.Review.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

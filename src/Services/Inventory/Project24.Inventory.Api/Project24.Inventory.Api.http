@@ -1,0 +1,6 @@
+@Project24.Inventory.Api_HostAddress = http://localhost:5274
+
+GET {{Project24.Inventory.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
